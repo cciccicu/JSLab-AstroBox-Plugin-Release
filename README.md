@@ -1,6 +1,6 @@
 # JSLab Sync — AstroBox 插件分发源
 
-JSLab Sync 2.0.2 是 AstroBox v2 的 JSLab 配套插件，用于与小米 Vela 手环上的
+JSLab Sync 2.0.3 是 AstroBox v2 的 JSLab 配套插件，用于与小米 Vela 手环上的
 `icu.ccicc.jslab` 应用通信。需要 AstroBox API Level 3 或更高版本，插件使用 WASI Preview 2。
 
 ## 功能
@@ -8,7 +8,7 @@ JSLab Sync 2.0.2 是 AstroBox v2 的 JSLab 配套插件，用于与小米 Vela �
 - 浏览、新建、编辑、重命名、删除、上传与下载手环脚本；
 - 多行源码编辑、分块确认、请求超时与断线处理；
 - 移除原有 48 KiB 脚本上限，大脚本支持列表、读取、保存和上传；
-- 支持源码接口的大请求与响应，其他云代理接口仍保留 64 / 128 KiB 保护；
+- 放宽云代理的 HTTP 方法、请求头、请求体与响应体限制，支持脚本中调用第三方 HTTP/HTTPS 接口；
 - 支持声明 `scriptStorageProtocol: 1` 的手环编辑脚本 data/config JSON，旧手环继续同步源码；
 - 手动开启同步，设备连接时不再自动唤起 JSLab；
 - 接收手环文件变化通知；同名上传需确认覆盖；
@@ -19,12 +19,12 @@ JSLab Sync 2.0.2 是 AstroBox v2 的 JSLab 配套插件，用于与小米 Vela �
 ## 安装与使用
 
 从 AstroBox 官方插件源安装 JSLab Sync，或下载本仓库的
-[JSLab-Sync-2.0.2.abp](JSLab-Sync-2.0.2.abp) 并通过 AstroBox 的插件安装入口导入。
+[JSLab-Sync-2.0.3.abp](JSLab-Sync-2.0.3.abp) 并通过 AstroBox 的插件安装入口导入。
 连接兼容的手环并安装 JSLab 应用后，点击「开启同步」唤起 JSLab，再选择设备和刷新文件列表。
 
 本仓库维护分发文件及对应版本的源码归档。与本次构建一致的完整插件源码、
 锁定依赖、协议说明和测试数据见
-[JSLab-Sync-2.0.2-source.zip](JSLab-Sync-2.0.2-source.zip)。
+[JSLab-Sync-2.0.3-source.zip](JSLab-Sync-2.0.3-source.zip)。
 开发仓库为 [cciccicu/JSLab](https://github.com/cciccicu/JSLab/tree/main/astrobox-plugin-sync)。
 使用 Rust stable、`wasm32-wasip2` target，在归档的 `astrobox-plugin-sync/` 目录运行
 `cargo test --offline --locked` 和 `./build.ps1`；首次构建需先获取 Cargo.lock 对应的依赖。
